@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "အလှူအောင်မြင်ပါပြီ";
+}
+<div class="container mt-5">
+    <div class="card p-5 shadow-sm mx-auto text-center" style="max-width: 700px;">
+        <h1 class="text-success mb-3">✅ အလှူအောင်မြင်ပါပြီ</h1>
+        <p class="lead">အလှူရှင်တစ်ဦးအနေဖြင့် ပါဝင်ကူညီပေးမှုအတွက် အထူးကျေးဇူးတင်ရှိပါသည်။</p>
+        
+        <hr class="my-4" />
+        <div class="text-start mb-4">
+            <p><strong>👤 အလှူရှင်အမည်:</strong> @ViewBag.DonorName</p>
+            <p><strong>🎯 ပရောဂျက်:</strong> @ViewBag.ProjectName</p>
+            <p><strong>💵 လှူဒါန်းငွေ:</strong> @ViewBag.Amount ကျပ်</p>
+            <p><strong>💌 ဆုတောင်းစကား:</strong> @ViewBag.WishMessage</p>
+        </div>
+
+        @if (ViewBag.QrCodeBase64 != null)
+        {
+            <div class="mt-4 p-3 bg-light rounded">
+                <h5 class="mb-3">📱 အလှူလက်မှတ် QR Code</h5>
+                <img src="@ViewBag.QrCodeBase64" alt="Donation QR" class="img-thumbnail" style="max-width: 220px;" />
+                <p class="text-muted mt-2 small">ဤ QR ကို ဖတ်ကြည့်ပါက အလှူအချက်အလက်များ ပါဝင်ပါသည်။</p>
+            </div>
+        }
+
+        <div class="mt-4">
+            <a href="/" class="btn btn-outline-primary px-4">ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</a>
+        </div>
+    </div>
+</div>

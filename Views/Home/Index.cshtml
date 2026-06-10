@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "အလှူငွေ ပေးသွင်းရန်";
+}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">💖 အလှူငွေ ပေးသွင်းရန်</h2>
+    
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+    }
+
+    <form asp-action="SubmitDonation" method="post" enctype="multipart/form-data" class="card p-4 shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="mb-3">
+            <label class="form-label fw-bold">အလှူရှင်အမည်</label>
+            <input type="text" name="DonorName" class="form-control" required placeholder="မိမိအမည် ဖြည့်ပါ" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">ပရောဂျက် အမည်</label>
+            <input type="text" name="ProjectName" class="form-control" placeholder="ဥပမာ - ကျောင်းဆောက်လှူဒါန်းမှု" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">လှူဒါန်းငွေ ပမာဏ (ကျပ်)</label>
+            <input type="number" name="Amount" class="form-control" required placeholder="ဥပမာ - 10000" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">ဆုတောင်းစကား</label>
+            <textarea name="WishMessage" class="form-control" rows="3" placeholder="ဆုတောင်းစကား ရေးသားနိုင်ပါသည်"></textarea>
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-bold">ငွေလွှဲပြေစာပုံ (Receipt)</label>
+            <input type="file" name="ReceiptFile" class="form-control" accept="image/*" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg">အလှူငွေ ပေးသွင်းမည်</button>
+    </form>
+</div>
